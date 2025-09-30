@@ -5,7 +5,7 @@ import FloatingSocial from "@/components/floating-social";
 import Typewriter from "@/components/typewriter";
 import ProductCard from "@/components/product-card";
 import DeveloperCard from "@/components/developer-card";
-import { ChevronDown, Crown, Coins, Car, Home, Plane, KeyRound, Shield, Star, Code } from "lucide-react";
+import { ChevronDown, Crown, Coins, Car, Home, Plane, KeyRound, Shield, Star, Code, Trophy } from "lucide-react";
 
 export default function HomePage() {
   useEffect(() => {
@@ -71,6 +71,15 @@ export default function HomePage() {
       textColor: 'text-yellow-500'
     }
   ];
+
+  const carOfTheMonth = {
+    id: 'auto-del-mes',
+    name: 'Lamborghini Aventador SVJ',
+    description: 'El vehículo más exclusivo del mes. Edición limitada con rendimiento extremo y diseño incomparable.',
+    price: { ars: 35000, usd: 210 },
+    image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500',
+    textColor: 'text-yellow-400'
+  };
 
   const coinPackages = [
     {
@@ -319,7 +328,7 @@ export default function HomePage() {
           </div>
 
           <button 
-            onClick={() => scrollToSection('vips')}
+            onClick={() => scrollToSection('auto-del-mes')}
             className="animate-bounce cursor-pointer"
             data-testid="button-scroll-down"
           >
@@ -342,6 +351,80 @@ export default function HomePage() {
                 <ProductCard {...pkg} />
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AUTO DEL MES Section */}
+      <section id="auto-del-mes" className="py-20 bg-gradient-to-b from-transparent via-primary/5 to-transparent">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl md:text-5xl font-orbitron font-bold text-center mb-16 neon-text" data-testid="title-auto-del-mes">
+            <Trophy className="inline mr-4" />
+            AUTO DEL MES
+          </h2>
+          
+          <div className="max-w-4xl mx-auto animate-on-scroll">
+            <div className="product-card rounded-lg p-8 md:p-12 relative overflow-hidden">
+              <div className="absolute top-0 right-0 bg-accent text-black px-6 py-2 text-sm font-orbitron font-bold transform rotate-12 translate-x-8 -translate-y-2">
+                EDICIÓN LIMITADA
+              </div>
+              
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <img 
+                    src={carOfTheMonth.image} 
+                    alt={carOfTheMonth.name} 
+                    className="w-full h-64 md:h-80 object-cover rounded-lg"
+                    data-testid={`img-product-${carOfTheMonth.id}`}
+                  />
+                </div>
+                
+                <div>
+                  <h3 className="text-3xl md:text-4xl font-orbitron font-bold mb-4 text-yellow-400" data-testid={`text-name-${carOfTheMonth.id}`}>
+                    {carOfTheMonth.name}
+                  </h3>
+                  <p className="text-lg text-muted-foreground mb-6" data-testid={`text-description-${carOfTheMonth.id}`}>
+                    {carOfTheMonth.description}
+                  </p>
+                  
+                  <div className="mb-8">
+                    <span className="text-4xl font-bold text-primary" data-testid={`text-price-ars-${carOfTheMonth.id}`}>
+                      ${carOfTheMonth.price.ars.toLocaleString()} ARS
+                    </span>
+                    <span className="text-xl text-muted-foreground ml-3" data-testid={`text-price-usd-${carOfTheMonth.id}`}>
+                      / ${carOfTheMonth.price.usd} USD
+                    </span>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <button 
+                      onClick={() => {
+                        const { openMercadoPagoCheckout } = require('@/lib/mercadopago');
+                        openMercadoPagoCheckout({
+                          title: carOfTheMonth.name,
+                          description: carOfTheMonth.description,
+                          price: carOfTheMonth.price.ars,
+                          quantity: 1
+                        });
+                      }}
+                      className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-lg neon-glow transition-all font-semibold"
+                      data-testid={`button-mercadopago-${carOfTheMonth.id}`}
+                    >
+                      <i className="fas fa-credit-card mr-2"></i>
+                      Comprar con MercadoPago
+                    </button>
+                    <button 
+                      onClick={() => window.open('https://discord.gg/bahiaroleplay', '_blank')}
+                      className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-lg neon-glow transition-all font-semibold"
+                      data-testid={`button-discord-${carOfTheMonth.id}`}
+                    >
+                      <i className="fab fa-discord mr-2"></i>
+                      Comprar en Discord
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -11,14 +11,14 @@ export default function Header({ onScrollToSection }: HeaderProps) {
   const navigationItems = [
     { id: 'inicio', label: 'Inicio' },
     { id: 'vips', label: 'VIPs' },
+    { id: 'auto-del-mes', label: 'Auto del Mes' },
     { id: 'coins', label: 'Coins' },
     { id: 'vehiculos', label: 'Vehículos' },
     { id: 'mansiones', label: 'Mansiones' },
     { id: 'aereos', label: 'Aéreos' },
     { id: 'mafias', label: 'Mafias' },
     { id: 'blindados', label: 'Blindados' },
-    { id: 'extras', label: 'Extras' },
-    { id: 'desarrolladores', label: 'Desarrolladores' }
+    { id: 'extras', label: 'Extras' }
   ];
 
   const handleNavClick = (sectionId: string) => {
@@ -59,7 +59,7 @@ export default function Header({ onScrollToSection }: HeaderProps) {
                 Productos
               </button>
               <div className="absolute top-full left-0 mt-2 w-48 bg-card border border-border rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
-                {navigationItems.slice(4, -1).map((item) => (
+                {navigationItems.slice(4).map((item) => (
                   <button
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
@@ -71,13 +71,6 @@ export default function Header({ onScrollToSection }: HeaderProps) {
                 ))}
               </div>
             </div>
-            <button
-              onClick={() => handleNavClick('desarrolladores')}
-              className="hover:text-primary transition-colors"
-              data-testid="nav-desarrolladores"
-            >
-              Desarrolladores
-            </button>
           </div>
 
           {/* Mobile Menu Button */}
