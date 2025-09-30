@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(240, 10%, 4%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsl(240, 6%, 10%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --popover: hsl(240, 10%, 4%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(180, 100%, 50%);
+  --primary-foreground: hsl(240, 10%, 4%);
+  --secondary: hsl(240, 4%, 16%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(240, 4%, 16%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --accent: hsl(300, 100%, 50%);
+  --accent-foreground: hsl(240, 10%, 4%);
+  --destructive: hsl(356, 90%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(240, 6%, 20%);
+  --input: hsl(240, 6%, 10%);
+  --ring: hsl(180, 100%, 50%);
+  --chart-1: hsl(180, 100%, 50%);
+  --chart-2: hsl(300, 100%, 50%);
+  --chart-3: hsl(120, 100%, 50%);
+  --chart-4: hsl(60, 100%, 50%);
+  --chart-5: hsl(30, 100%, 50%);
+  --sidebar: hsl(240, 6%, 10%);
+  --sidebar-foreground: hsl(0, 0%, 100%);
+  --sidebar-primary: hsl(180, 100%, 50%);
+  --sidebar-primary-foreground: hsl(240, 10%, 4%);
+  --sidebar-accent: hsl(240, 4%, 16%);
+  --sidebar-accent-foreground: hsl(180, 100%, 50%);
+  --sidebar-border: hsl(240, 6%, 20%);
+  --sidebar-ring: hsl(180, 100%, 50%);
+  --font-sans: 'Rajdhani', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Orbitron', monospace;
+  --radius: 0.5rem;
+  --neon-cyan: hsl(180, 100%, 50%);
+  --neon-magenta: hsl(300, 100%, 50%);
+  --neon-green: hsl(120, 100%, 50%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 4%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsl(240, 6%, 10%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --popover: hsl(240, 10%, 4%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(180, 100%, 50%);
+  --primary-foreground: hsl(240, 10%, 4%);
+  --secondary: hsl(240, 4%, 16%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(240, 4%, 16%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --accent: hsl(300, 100%, 50%);
+  --accent-foreground: hsl(240, 10%, 4%);
+  --destructive: hsl(356, 90%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(240, 6%, 20%);
+  --input: hsl(240, 6%, 10%);
+  --ring: hsl(180, 100%, 50%);
+  --neon-cyan: hsl(180, 100%, 50%);
+  --neon-magenta: hsl(300, 100%, 50%);
+  --neon-green: hsl(120, 100%, 50%);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background: linear-gradient(135deg, #0A0A0F 0%, #111117 50%, #0A0A0F 100%);
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .neon-text {
+    color: var(--neon-cyan);
+    text-shadow: 
+      0 0 10px var(--neon-cyan), 
+      0 0 20px var(--neon-cyan), 
+      0 0 30px var(--neon-cyan);
+  }
+
+  .neon-border {
+    border: 2px solid var(--neon-cyan);
+    box-shadow: 
+      0 0 10px var(--neon-cyan), 
+      inset 0 0 10px var(--neon-cyan);
+  }
+
+  .neon-glow {
+    transition: all 0.3s ease;
+  }
+
+  .neon-glow:hover {
+    box-shadow: 
+      0 0 15px var(--neon-cyan), 
+      0 0 25px var(--neon-cyan), 
+      0 0 35px var(--neon-cyan);
+    transform: translateY(-2px);
+  }
+
+  .glass-effect {
+    background: rgba(17, 17, 23, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+  }
+
+  .product-card {
+    background: linear-gradient(135deg, rgba(17, 17, 23, 0.9) 0%, rgba(26, 26, 35, 0.9) 100%);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+  }
+
+  .rain-drop {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to bottom, transparent, var(--neon-cyan));
+    animation: rain-fall linear infinite;
+  }
+
+  .typewriter {
+    overflow: hidden;
+    border-right: 3px solid var(--neon-magenta);
+    white-space: nowrap;
+    animation: typewriter 4s steps(20) infinite;
+  }
+}
+
+@layer utilities {
+  .font-orbitron {
+    font-family: 'Orbitron', monospace;
+  }
+
+  .font-rajdhani {
+    font-family: 'Rajdhani', sans-serif;
+  }
+}
+
+@keyframes neon-pulse {
+  0%, 100% { 
+    text-shadow: 
+      0 0 5px var(--neon-cyan), 
+      0 0 10px var(--neon-cyan), 
+      0 0 15px var(--neon-cyan); 
+  }
+  50% { 
+    text-shadow: 
+      0 0 10px var(--neon-cyan), 
+      0 0 20px var(--neon-cyan), 
+      0 0 30px var(--neon-cyan); 
+  }
+}
+
+@keyframes rain-fall {
+  to { 
+    transform: translateY(100vh); 
+  }
+}
+
+@keyframes typewriter {
+  0%, 50% { 
+    width: 0; 
+  }
+  51%, 100% { 
+    width: 100%; 
+  }
+}
+
+@keyframes glow {
+  from { 
+    box-shadow: 0 0 10px var(--neon-cyan); 
+  }
+  to { 
+    box-shadow: 
+      0 0 20px var(--neon-cyan), 
+      0 0 30px var(--neon-cyan); 
+  }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s infinite;
+}
+
+.animate-rain-fall {
+  animation: rain-fall 1s linear infinite;
+}
+
+.animate-typewriter {
+  animation: typewriter 4s steps(20) infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
